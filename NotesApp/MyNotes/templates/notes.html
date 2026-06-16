@@ -1,0 +1,38 @@
+{% extends 'components/base.html' %}
+{% block title %}Notes - My Notes{% endblock %}
+
+{% block content %}
+<h3 class="text-center mt-2">Get all your notes here.</h3>
+
+<div class="container">
+    <h2>Notes ({{ notes|length }})</h2>
+    {% if query %}
+    <div class="alert alert-info">
+        Search results for: <strong>{{ query }}</strong>
+    </div>
+{% endif %}
+{% include 'components/showmsg.html' %}
+    {% if notes %}      
+    <div class="row">
+        {% for note in notes %}
+
+            <div class="p-2 col-sm-2 col-md-3 col-lg-4">
+                <div class="card">
+                    <div class="card-header">Featured Notes {% if note.is_important %}
+                <span class="badge bg-danger">Important</span>
+            {% endif %}</div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ note.title }}</h5>
+                        <p class="card-text">{{ note.content }}</p>
+                        <a href="{% url 'edit_note' note_id=note.id %}" class="btn btn-primary">Edit</a>
+                        <a href="{% url 'delete_note' note_id=note.id %}" class="btn btn-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% else %}      
+        <p>No notes available.</p>
+    {% endif %}
+</div>
+{% endblock %}

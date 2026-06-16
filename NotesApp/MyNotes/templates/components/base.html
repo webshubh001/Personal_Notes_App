@@ -1,0 +1,69 @@
+<!-- In the base.html file, we will create a basic HTML structure that other templates can extend.
+This will include a block for content that child templates can fill in. -->
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+    <title>{% block title %}My Notes{% endblock %}</title>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary ps-5 pe-5" data-bs-theme="dark" >
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Home</a>
+        <a class="nav-link" href="{% url 'notes' %}">Notes</a>
+        <a class="nav-link" href="{% url 'important' %}">Important</a>
+      </div>
+    </div>
+  </div>
+  <form class="d-flex w-50"
+      method="GET">
+      
+    <input
+        class="form-control me-2"
+        type="search"
+        name="q"
+        placeholder="Search notes">
+
+    <button type="submit" class="btn btn-outline-light">
+        Search
+    </button>
+</form>
+</nav>
+     <main class="flex-grow-1">
+        {% block content %}
+        {% endblock %}
+    </main>
+       <footer class="bg-body-tertiary text-body-secondary py-3 mt-auto"
+            data-bs-theme="dark">
+    <ul class="nav justify-content-center border-bottom border-secondary pb-3 mb-3">
+        <li class="nav-item">
+            <a href="{% url 'home' %}" class="nav-link px-2 text-body-emphasis">Home</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'notes' %}" class="nav-link px-2 text-body-emphasis">Notes</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'important' %}" class="nav-link px-2 text-body-emphasis">Important</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'about' %}" class="nav-link px-2 text-body-emphasis">About</a>
+        </li>
+    </ul>
+
+    <p class="text-center text-light-emphasis mb-0">
+        © 2026 Shubham, Inc
+    </p>
+</footer>
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

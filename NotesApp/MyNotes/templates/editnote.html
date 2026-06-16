@@ -1,0 +1,26 @@
+{% extends 'components/base.html' %}
+{% block title %}Home - My Notes{% endblock %}
+
+{% block content %}
+<h3 class="text-center mt-2">Welcome to My Notes App</h3>
+<p class="text-center">Update Your Notes.</p>
+
+<div class="container py-5 mx-auto card p-4">
+<form action="{% url 'edit_note' note_id=note.id %}" method="post">
+  {% include 'components/showmsg.html' %}
+    {% csrf_token %}
+  <div class="mb-3">
+    <label for="title" class="form-label">Note Title</label>
+    <input type="text" class="form-control" id="title" name="title" placeholder="Enter note title" value="{{ note.title }}">
+    <div id="emailHelp" class="form-text">Just add a title for your note.</div>
+  </div>
+  <div class="mb-3">
+    <label for="description" class="form-label">Note Description</label>
+    <textarea rows="4" class="form-control" id="content" name="content" placeholder="Enter note description">{{ note.content }}</textarea>
+  </div>
+  <div class="text-center mt-3">
+    <button type="submit" class="btn btn-primary">Update Note</button>
+</div>
+</form>
+</div>
+{% endblock %}
